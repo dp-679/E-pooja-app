@@ -1,0 +1,6 @@
+{
+  "name": "E-Pooja",
+  "description": "Sacred devotional essentials, pooja kits, real-time catalog, devotee account hub, wishlist, cart, payments, and order tracking powered by the EPJ API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
