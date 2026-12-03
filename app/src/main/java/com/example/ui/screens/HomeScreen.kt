@@ -547,16 +547,16 @@ private fun HeroBannerCard(
                 fallbackRes = R.drawable.img_sacred_hero_banner,
                 modifier = Modifier.fillMaxSize()
             )
-            // Warm editorial scrim for crisp text legibility
+            // Warm sunlit maroon gradient scrim for legible hero copy without dark/moody feel
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
-                                Color(0xD9201410),
-                                Color(0x88201410),
-                                Color(0x22201410)
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.82f),
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                                Color.Transparent
                             )
                         )
                     )
@@ -569,13 +569,13 @@ private fun HeroBannerCard(
             ) {
                 if (banner.badge.isNotBlank()) {
                     Surface(
-                        color = Color(0xFFE59A1A),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
                             text = banner.badge.uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFF2B1700),
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
@@ -584,7 +584,7 @@ private fun HeroBannerCard(
                     Text(
                         text = banner.title,
                         style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -592,21 +592,21 @@ private fun HeroBannerCard(
                         Text(
                             text = banner.subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.88f),
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.92f),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                     Spacer(Modifier.height(2.dp))
                     Surface(
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.clickable(onClick = onCtaClick)
                     ) {
                         Text(
                             text = banner.ctaLabel.ifBlank { "Explore" },
                             style = MaterialTheme.typography.labelLarge,
-                            color = Color(0xFF9C2112),
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                     }

@@ -1,10 +1,8 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -41,34 +39,6 @@ private val EpjLightColorScheme = lightColorScheme(
     onErrorContainer = OnErrorContainerLight
 )
 
-private val EpjDarkColorScheme = darkColorScheme(
-    primary = VermilionDark,
-    onPrimary = OnVermilionDark,
-    primaryContainer = VermilionContainerDark,
-    onPrimaryContainer = OnVermilionContainerDark,
-    secondary = BrassDark,
-    onSecondary = OnBrassDark,
-    secondaryContainer = BrassContainerDark,
-    onSecondaryContainer = OnBrassContainerDark,
-    tertiary = TulsiDark,
-    onTertiary = OnTulsiDark,
-    tertiaryContainer = TulsiContainerDark,
-    onTertiaryContainer = OnTulsiContainerDark,
-    background = ObsidianBackground,
-    onBackground = OnObsidian,
-    surface = ObsidianBackground,
-    onSurface = OnObsidian,
-    surfaceVariant = ObsidianSurfaceVariant,
-    onSurfaceVariant = OnObsidianVariant,
-    surfaceContainerLowest = SurfaceContainerLowestDark,
-    surfaceContainerLow = SurfaceContainerLowDark,
-    surfaceContainer = SurfaceContainerDark,
-    surfaceContainerHigh = SurfaceContainerHighDark,
-    surfaceContainerHighest = SurfaceContainerHighestDark,
-    outline = OutlineWarmDark,
-    outlineVariant = OutlineSubtleDark
-)
-
 val EpjShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),
@@ -79,12 +49,10 @@ val EpjShapes = Shapes(
 
 @Composable
 fun EpjTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) EpjDarkColorScheme else EpjLightColorScheme
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = EpjLightColorScheme,
         typography = EpjTypography,
         shapes = EpjShapes,
         content = content
